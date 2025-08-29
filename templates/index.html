@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3×3 Image Filter (Flask)</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>3×3 Image Filter (Flask)</h1>
+    <p>Upload an image, enter your custom 3×3 kernel (numbers), and see the result.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1) Choose Image</h2>
+        <input type="file" id="imageInput" accept="image/*"/>
+        <div class="preview">
+          <img id="previewImg" alt="Original preview"/>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2) Enter 3×3 Kernel</h2>
+        <div class="kernel-grid">
+          <input type="number" step="any" value="0">
+          <input type="number" step="any" value="-1">
+          <input type="number" step="any" value="0">
+          
+          <input type="number" step="any" value="-1">
+          <input type="number" step="any" value="5">
+          <input type="number" step="any" value="-1">
+          
+          <input type="number" step="any" value="0">
+          <input type="number" step="any" value="-1">
+          <input type="number" step="any" value="0">
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="normalizeToggle">
+          <span>Normalize kernel (sum to 1 if possible)</span>
+        </label>
+        <button id="applyBtn">Apply Filter</button>
+      </div>
+
+      <div class="card">
+        <h2>3) Result</h2>
+        <div class="preview">
+          <img id="resultImg" alt="Filtered result"/>
+        </div>
+        <a id="downloadLink" download="filtered.png" class="hidden">Download Result</a>
+      </div>
+    </div>
+
+    <details class="help">
+      <summary>Need examples?</summary>
+      <ul>
+        <li><b>Sharpen</b>: 0, -1, 0, -1, 5, -1, 0, -1, 0</li>
+        <li><b>Edge detect</b>: -1, -1, -1, -1, 8, -1, -1, -1, -1</li>
+        <li><b>Box blur</b> (with normalize): 1, 1, 1, 1, 1, 1, 1, 1, 1</li>
+        <li><b>Gaussian-ish blur</b> (with normalize): 1, 2, 1, 2, 4, 2, 1, 2, 1</li>
+      </ul>
+    </details>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
